@@ -1,5 +1,6 @@
 [ui]
-  section = "keybinds"
+  section = "connections"
   update_interval = "daily"
   update_system = "off"
+  update_notifications = "ryoku"
   advanced = "1"

@@ -7,5 +7,11 @@
   "delaySeconds": 0,
   "recordMic": false,
   "lastAction": "shot",
-  "toolStyle": {}
+  "toolStyle": {
+    "line": {
+      "color": "#e23b3b",
+      "width": 3,
+      "filled": false
+    }
+  }
 }

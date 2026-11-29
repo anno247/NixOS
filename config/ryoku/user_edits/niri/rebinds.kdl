@@ -27,6 +27,8 @@ binds {
     Super+Ctrl+Up { set-window-height "-10%"; }
     Super+Ctrl+Down { set-window-height "+10%"; }
     Super+Ctrl+R { reset-window-height; }
+    Super+equal { switch-preset-column-width; }
+    Super+minus { switch-preset-column-width-back; }
     Super+1 { focus-workspace 1; }
     Super+2 { focus-workspace 2; }
     Super+3 { focus-workspace 3; }
@@ -118,6 +120,7 @@ binds {
     Super+J { spawn "ryotunes"; }
     Super+Space { spawn "ryoku-shell" "launcher"; }
     Super+K { spawn "ryoku-shell" "cheatsheet"; }
+    Super+Shift+G allow-inhibiting=false { spawn "ryoku-shell" "gamebar"; }
     Super+L { spawn "ryoku-shell" "lock"; }
     Super+Escape allow-inhibiting=false { spawn "ryoku-shell" "quicksettings"; }
     Super+W { spawn "ryogami" "wallpaper" "ui"; }
@@ -139,7 +142,8 @@ binds {
     XF86AudioLowerVolume allow-when-locked=true { spawn "ryoku-volume" "down"; }
     XF86AudioMute allow-when-locked=true repeat=false { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
     XF86AudioMicMute allow-when-locked=true repeat=false { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
-    XF86AudioPlay allow-when-locked=true repeat=false { spawn "playerctl" "play-pause"; }
+    XF86AudioPlay allow-when-locked=true repeat=false { spawn "ryoku-media" "play-pause"; }
+    XF86AudioPause allow-when-locked=true repeat=false { spawn "ryoku-media" "pause"; }
     XF86AudioNext allow-when-locked=true { spawn "playerctl" "next"; }
     XF86AudioPrev allow-when-locked=true { spawn "playerctl" "previous"; }
     XF86MonBrightnessUp allow-when-locked=true { spawn "ryoku-cmd-brightness" "+5"; }

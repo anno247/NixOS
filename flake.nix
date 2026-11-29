@@ -6,7 +6,8 @@
 
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    # Add voxtype here
+    # voxtype's flake is missing `sqlite` in its build inputs; the fix lives in
+    # modules/pkgs.nix (overrideAttrs adds pkgs.sqlite).
     voxtype = {
       url = "github:peteonrails/voxtype";
       inputs.nixpkgs.follows = "nixpkgs";

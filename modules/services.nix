@@ -10,7 +10,8 @@
     description = "Voxtype push-to-talk voice-to-text daemon";
     wantedBy = [ "graphical-session.target" ];
     serviceConfig = {
-      ExecStart = "${inputs.voxtype.packages.${pkgs.system}.vulkan}/bin/voxtype daemon";
+      # Use the patched build (pkgs.sqlite added) exposed by pkgs.nix as config.voxtype.
+      ExecStart = "${config.voxtype}/bin/voxtype daemon";
       Restart = "no";
       RuntimeDirectory = "voxtype";
     };

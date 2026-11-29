@@ -59,7 +59,7 @@
       "wobblyWindows": false
     },
     "apps": {
-      "browser": "/nix/store/43i1mz0qdiy7qmci9aqkbwymwi6zjaha-brave-origin-1.99.55/bin/brave-origin",
+      "browser": "/nix/store/i5kqc16hzx43cpcaaar69ffmf3z4pxfj-brave-origin-1.100.58/bin/brave-origin",
       "editor": "kitty -e nvim",
       "files": "nautilus"
     },

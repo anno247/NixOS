@@ -246,6 +246,29 @@
   "frameEnabled": true,
   "frameOpacity": 1,
   "frameThickness": 2,
+  "gamebar": {
+    "damping": 0.58,
+    "dim": 0.62,
+    "enabled": true,
+    "fade": 200,
+    "gridAlpha": 0.28,
+    "gridStep": 48,
+    "guideGrid": true,
+    "mass": 1,
+    "radius": 14,
+    "scale": 1,
+    "snap": true,
+    "snapGrid": 24,
+    "snapReach": 9,
+    "spring": 3.2,
+    "voiceAvatarSize": 52,
+    "voiceAvatars": 8,
+    "voiceBgOpacity": 0.72,
+    "voiceControls": true,
+    "voiceDim": true,
+    "voiceDimOpacity": 0.5,
+    "voiceNames": true
+  },
   "general": {
     "clock_format_24_h": false,
     "temperature_unit": "Metric",
@@ -2861,9 +2884,9 @@
     "barPosition": "top",
     "barScale": 1,
     "barSeps": [
-      "G1",
       "G10",
       "G11",
+      "G1",
       "G2"
     ],
     "barShadowEnabled": true,
@@ -2872,6 +2895,7 @@
     "iconOnlyGids": [
       "G11"
     ],
+    "isolateMonitors": false,
     "launcherLogoMode": "icon",
     "layout": {
       "center": [
