@@ -7,7 +7,7 @@
       "y": 0.68
     }
   },
-  "barStyle": "qsbar",
+  "barStyle": "nomarchy",
   "bars": {
     "bottom_bar": {
       "center_widgets": [],
@@ -2765,13 +2765,13 @@
   },
   "nacre": {
     "brandClick": "launcher",
-    "edgeMelt": 8,
+    "edgeMelt": 32,
     "frame": true,
     "frameRoundness": 9,
-    "frameSize": 9,
-    "height": 40,
-    "islandGap": 14,
-    "islandScale": 1,
+    "frameSize": 2,
+    "height": 32,
+    "islandGap": 6,
+    "islandScale": 0.79,
     "islands": {
       "center": [
         "clock",
@@ -2792,10 +2792,10 @@
       ]
     },
     "occupiedWorkspaces": true,
-    "opacity": 0.82,
-    "osdScale": 1,
-    "padding": 12,
-    "spacing": 8,
+    "opacity": 0.69,
+    "osdScale": 0.93,
+    "padding": 6,
+    "spacing": 2,
     "workspaceStyle": "dots"
   },
   "nomarchy": {

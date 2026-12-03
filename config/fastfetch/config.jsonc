@@ -1,59 +1,49 @@
+// ryoku:renderer ryoku-filigree/bin/ryoku-fetch
+// Co-authored by aethctl and Sipper1236.
 {
   "logo": {
-    "type": "file",
-    "source": "~/.config/fastfetch/user.txt",
-    "width": 1,
-    "height": 2,
-    "padding": {
-      "left": 0,
-      "right": 1,
-      "top": 0
-    }
+    "type": "none"
   },
   "display": {
-    "color": {
-      "keys": "38;2;169;169;169"
+    "separator": " ",
+    "key": {
+      "width": 0
+    },
+    "percent": {
+      "type": 0
     }
   },
   "modules": [
     {
-      "format": "\u001b[38;2;169;169;169m──\u001b[0m \u001b[1;38;2;243;237;225mRYOKU\u001b[0m \u001b[38;2;58;46;36m───────────────────────────\u001b[0m",
-      "type": "custom"
+      "type": "os",
+      "key": " ",
+      "format": "{name} {version}"
     },
     {
-      "format": "{pretty-name}",
-      "key": "OS",
-      "type": "os"
+      "type": "wm",
+      "key": " ",
+      "format": "{pretty-name} ({protocol-name})"
     },
     {
-      "format": "{release}",
-      "key": "KER",
-      "type": "kernel"
+      "type": "cpu",
+      "key": " ",
+      "format": "{name}"
     },
     {
-      "key": "CPU",
-      "type": "cpu"
+      "type": "gpu",
+      "key": "󰢮 ",
+      "format": "{name}",
+      "detectionMethod": "pci"
     },
     {
-      "key": "GPU",
-      "type": "gpu"
+      "type": "memory",
+      "key": " ",
+      "format": "{used} / {total}"
     },
     {
-      "key": "MEM",
-      "type": "memory"
-    },
-    {
-      "key": "UP",
-      "type": "uptime"
-    },
-    {
-      "key": "WM",
-      "type": "wm"
-    },
-    {
-      "key": "DISK",
-      "type": "disk"
-    },
-    "break"
+      "type": "uptime",
+      "key": " ",
+      "format": "{formatted}"
+    }
   ]
 }

@@ -314,7 +314,7 @@
       "username": "iamanno247",
       "design": "minimal",
       "background": "none",
-      "palette": "blue",
+      "palette": "accent",
       "colorScale": "github",
       "monthGap": 4,
       "cellSize": 10,
@@ -326,7 +326,7 @@
       "showLegend": false,
       "showToolbar": false,
       "showEmpty": true,
-      "monthFormat": "short",
+      "monthFormat": "cap",
       "weekdayStyle": "alt",
       "highlightToday": true,
       "range": "year",
@@ -336,7 +336,7 @@
     },
     "desktopWidget": {
       "x": 539,
-      "y": 896,
+      "y": 864,
       "scale": 1,
       "locked": true,
       "opacity": 1
@@ -353,6 +353,44 @@
       "show_hibernate": false,
       "show_reboot": true,
       "show_poweroff": true
+    }
+  },
+  "gitlab-heatmap": {
+    "enabled": true,
+    "host": "desktopWidget",
+    "settings": {
+      "username": "iamanno247",
+      "language": "auto",
+      "months": 12,
+      "colorScale": "github",
+      "refreshMin": 30,
+      "clickOpens": false,
+      "hoverStyle": "tooltip",
+      "showTodayCount": true,
+      "palette": "accent",
+      "cellShape": "rounded",
+      "showEmpty": true,
+      "highlightToday": true,
+      "cellSize": 10,
+      "cellGap": 2,
+      "monthGap": 4,
+      "weekStart": "sun",
+      "showMonths": false,
+      "monthFormat": "cap",
+      "showWeekdays": false,
+      "weekdayStyle": "alt",
+      "textScale": 100,
+      "showToolbar": true,
+      "showStats": true,
+      "showLegend": true,
+      "showBorder": false,
+      "bgStyle": "glass",
+      "bgOpacity": 0,
+      "cardRadius": 14
+    },
+    "desktopWidget": {
+      "x": 576,
+      "y": 896
     }
   }
 }

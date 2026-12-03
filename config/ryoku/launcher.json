@@ -21,6 +21,6 @@
     ],
     "showGreeting": true,
     "showWeather": true,
-    "variant": "tansu",
-    "weatherUnit": "auto"
+    "variant": "python",
+    "weatherUnit": "C"
 }

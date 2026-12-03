@@ -74,8 +74,8 @@ in
       # APPS
       openrgb
       chromium
+      brave-origin
       viewnior
-      inputs.brave-flake.packages.${pkgs.system}.brave-origin
       lact
       gpu-screen-recorder-ui
       easyeffects

@@ -11,7 +11,7 @@
       "duelWidth": 641,
       "enabled": true,
       "gridLayout": "uniform",
-      "lastAppliedKey": "motionbgs-10191",
+      "lastAppliedKey": "2",
       "startPosition": "browsing"
     }
   },
@@ -19,7 +19,7 @@
   "filterBar": {
     "defaultFolder": "",
     "last": {
-      "type": "video"
+      "type": ""
     },
     "sticky": true
   },
