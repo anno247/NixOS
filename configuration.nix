@@ -1,4 +1,4 @@
-{ config, pkgs, inputs, ... }:
+{ config, pkgs, inputs, lib, ... }:
 
 {
   imports =
@@ -11,6 +11,7 @@
       ./modules/pkgs.nix
       ./modules/nct6687.nix
       ./modules/fish.nix
+      ./modules/zsh.nix
       ./modules/services.nix
       ./modules/nixcord.nix
     ];
@@ -66,11 +67,97 @@
     packages = with pkgs; [];
   };
 
+  # Switch default user shell to ZSH
+  users.defaultUserShell = pkgs.zsh;
+
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
-  # Latest Linux Zen kernel
-  boot.kernelPackages = pkgs.linuxPackages_zen;
+  # Pipewire
+  services.pipewire = {
+    enable = true;
+    pulse.enable = true;
+  };
+
+  # Nix-LD Support
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      gnutls
+      icu
+      fontconfig
+      fuse
+      e2fsprogs
+      libusb1
+      libdrm
+      libglvnd
+      harfbuzz
+      freetype
+      fribidi
+      libgpg-error
+      gmp
+      alsa-lib
+      libxfixes
+      libxscrnsaver
+      libxtst
+      wayland
+      libxkbcommon
+      libdecor
+      dbus
+      libx11
+      libice
+      libsm
+      libxext
+      libxrandr
+      libxcursor
+      libxi
+      libxrender
+      libxcb
+      libjack2
+      libpulseaudio
+      vulkan-loader
+      stdenv.cc.cc.lib
+      zlib
+      openssl
+      glib
+    ];
+  };
+
+  # Portals
+  xdg.portal = {
+    enable = true;
+
+    extraPortals = with pkgs; [
+      xdg-desktop-portal-gtk
+    ];
+
+    config = {
+      hyprland = lib.mkForce {
+        default = [ "hyprland" "gtk" ];
+
+        "org.freedesktop.impl.portal.ScreenCast" = [ "hyprland" ];
+        "org.freedesktop.impl.portal.Screenshot" = [ "hyprland" ];
+        "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
+      };
+    };
+  };
+
+  # Zero-maintenance: add the share picker to the PATH of every service
+  # (system + user) via NixOS's defaultPath knob, so the portal finds the
+  # bare-name `custom_picker_binary` in ~/.config/hypr/xdph.conf. Guarded with
+  # optionals: if the picker is ever dropped from the config, this just adds
+  # nothing instead of hard-failing the build.
+  systemd.defaultPath =
+    lib.optionals (pkgs ? hyprland-preview-share-picker)
+    [ pkgs.hyprland-preview-share-picker ];
+
+  systemd.user.services.xdg-desktop-portal-hyprland.environment = {
+    QSP_THEME = "dark";
+    XDPH_PICKER_DEFAULT_TAB = "window";
+  };
+
+  # Latest Linux kernel
+  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   # System Version
   system.stateVersion = "26.05";

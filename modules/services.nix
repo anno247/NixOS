@@ -2,9 +2,66 @@
 
 {
   services.flatpak.enable = true;
-  services.lact.enable = true;
   services.gvfs.enable = true;
 
+  # Disable Speechd
+  services.speechd.enable = false;
+
+  # Explicit Pipewire
+  services.pipewire = {
+    enable = true;
+    pulse.enable = true;
+  };
+
+  # AppImage Support
+  programs.appimage = {
+    enable = true;
+    binfmt = false;
+  };
+
+  # Nix-LD Support
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      gnutls
+      icu
+      fontconfig
+      fuse
+      e2fsprogs
+      libusb1
+      libdrm
+      libglvnd
+      harfbuzz
+      freetype
+      fribidi
+      libgpg-error
+      gmp
+      alsa-lib
+      libxfixes
+      libxscrnsaver
+      libxtst
+      wayland
+      libxkbcommon
+      libdecor
+      dbus
+      libx11
+      libice
+      libsm
+      libxext
+      libxrandr
+      libxcursor
+      libxi
+      libxrender
+      libxcb
+      libjack2
+      libpulseaudio
+      vulkan-loader
+      stdenv.cc.cc.lib
+      zlib
+      openssl
+      glib
+    ];
+  };
 
   systemd.user.services.voxtype = {
     description = "Voxtype push-to-talk voice-to-text daemon";
@@ -51,7 +108,7 @@
     '';
   };
 
-  
+
   systemd.services.fix-git-permissions = {
     description = "Ensure NixOS Git directory has correct permissions";
 
@@ -71,18 +128,34 @@
     description = "Ensure NixOS Nvim directory has correct permissions";
 
     wantedBy = [ "multi-user.target" ];
+    after = [ "local-fs.target" ];
 
     serviceConfig = {
       Type = "oneshot";
+      User = "root";
     };
 
     script = ''
-      chown -R anno:users /etc/nixos/config/nvim
-      chmod -R u+rwX /etc/nixos/config/nvim
-      if [ -d /home/anno/.local/state/nvim ]; then
-        chown -R anno:users /home/anno/.local/state/nvim
-        chmod -R u+rwX /home/anno/.local/state/nvim
-      fi
+      set -eu
+
+      # Ensure Neovim directories exist
+      install -d -o anno -g users -m 0755 \
+        /home/anno/.local/state \
+        /home/anno/.local/share/nvim \
+        /home/anno/.cache/nvim
+
+      # Fix ownership and permissions
+      for dir in \
+        /home/anno/.local/state \
+        /home/anno/.local/share/nvim \
+        /home/anno/.cache/nvim \
+        /etc/nixos/config/nvim
+      do
+        if [ -d "$dir" ]; then
+          chown -R anno:users "$dir"
+          chmod -R u+rwX "$dir"
+        fi
+      done
     '';
   };
 
@@ -132,7 +205,7 @@
 
     timerConfig = {
       OnBootSec = "1min";
-      OnUnitActiveSec = "5min";
+      OnUnitActiveSec = "30min";
     };
 
     wantedBy = [ "timers.target" ];

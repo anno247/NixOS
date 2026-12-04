@@ -81,7 +81,7 @@ recent-windows {
 }
 
 environment {
-    BROWSER "/nix/store/i5kqc16hzx43cpcaaar69ffmf3z4pxfj-brave-origin-1.100.58/bin/brave-origin"
+    BROWSER "zen-beta --name zen-beta"
 }
 
 spawn-sh-at-startup "easyeffects --hide-window --service-mode"

@@ -59,7 +59,7 @@
       "wobblyWindows": false
     },
     "apps": {
-      "browser": "/nix/store/i5kqc16hzx43cpcaaar69ffmf3z4pxfj-brave-origin-1.100.58/bin/brave-origin",
+      "browser": "zen-beta --name zen-beta",
       "editor": "kitty -e nvim",
       "files": "nautilus"
     },
@@ -285,7 +285,7 @@
         },
         "keysounds": {
           "enabled": false,
-          "profile": "cherry-mx-brown",
+          "profile": "nk-cream",
           "release": true,
           "volume": 0.6
         }

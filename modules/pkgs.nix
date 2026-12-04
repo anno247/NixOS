@@ -53,6 +53,7 @@ in
       python314Packages.pip
       vscode
       tableplus
+      exercism
 
       # CLI
       curl
@@ -86,6 +87,7 @@ in
       hydralauncher
       obs-studio
       qbittorrent
+      vesktop
 
       # PACKAGES
       nil
@@ -126,13 +128,5 @@ in
     programs.coolercontrol = {
       enable = true;
     };
-
-    # APPIMAGE SUPPORT FOR NIXOS
-    programs.appimage = {
-      enable = true;
-      binfmt = true;
-    };
-
-    programs.nix-ld.enable = true;
   };
 }

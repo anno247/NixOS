@@ -311,7 +311,7 @@
     "enabled": true,
     "host": "desktopWidget",
     "settings": {
-      "username": "iamanno247",
+      "username": "anno247",
       "design": "minimal",
       "background": "none",
       "palette": "accent",
@@ -326,7 +326,7 @@
       "showLegend": false,
       "showToolbar": false,
       "showEmpty": true,
-      "monthFormat": "cap",
+      "monthFormat": "short",
       "weekdayStyle": "alt",
       "highlightToday": true,
       "range": "year",
