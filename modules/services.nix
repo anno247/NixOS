@@ -205,7 +205,7 @@
 
     timerConfig = {
       OnBootSec = "1min";
-      OnUnitActiveSec = "30min";
+      OnUnitActiveSec = "5min";
     };
 
     wantedBy = [ "timers.target" ];

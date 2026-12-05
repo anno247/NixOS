@@ -80,7 +80,7 @@
     "env": [],
     "input": {
       "accelProfile": "flat",
-      "clickfinger": false,
+      "clickfinger": true,
       "disableWhileTyping": false,
       "followMouse": 1,
       "kbLayout": "us",

@@ -10,6 +10,7 @@ input {
         repeat-delay 250
     }
     touchpad {
+        click-method "clickfinger"
         accel-speed 0.1
         accel-profile "flat"
     }
@@ -42,8 +43,8 @@ layout {
     focus-ring {
         on
         width 1
-        active-color "#e0563b"
-        inactive-color "#313a4d"
+        active-color "#cacad0"
+        inactive-color "#131314"
         urgent-color "#9b0000"
     }
     tab-indicator {
