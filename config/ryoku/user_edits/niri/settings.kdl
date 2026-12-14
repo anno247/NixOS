@@ -43,7 +43,7 @@ layout {
     focus-ring {
         on
         width 1
-        active-color "#cacad0"
+        active-color "#c6cad9"
         inactive-color "#131314"
         urgent-color "#9b0000"
     }
@@ -83,6 +83,8 @@ recent-windows {
 
 environment {
     BROWSER "zen-beta --name zen-beta"
+    XCURSOR_THEME "Bibata-Material-Ryoku"
+    XCURSOR_SIZE "20"
 }
 
 spawn-sh-at-startup "easyeffects --hide-window --service-mode"
@@ -103,17 +105,24 @@ window-rule {
 }
 
 window-rule {
-    match title="^Welcome to Ryoku$"
+    match app-id="^ryoku-welcome$"
     open-floating true
     default-column-width { fixed 1180; }
     default-window-height { fixed 760; }
 }
 
 window-rule {
-    match title="^Rashin$"
+    match app-id="^ryoku-hub$"
     open-floating true
     default-column-width { fixed 1280; }
-    default-window-height { fixed 820; }
+    default-window-height { fixed 800; }
+}
+
+window-rule {
+    match app-id="^ryostore$"
+    open-floating true
+    default-column-width { fixed 1180; }
+    default-window-height { fixed 760; }
 }
 
 window-rule {
@@ -121,6 +130,11 @@ window-rule {
     open-floating true
     default-column-width { fixed 520; }
     default-window-height { fixed 860; }
+}
+
+window-rule {
+    match app-id="^dev\\.ryoku\\.ryoport$"
+    open-maximized true
 }
 
 window-rule {

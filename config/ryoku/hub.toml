@@ -1,6 +1,6 @@
 [ui]
-  section = "displays"
+  section = "subshell-settings"
   update_interval = "daily"
   update_system = "off"
+  wm_switch = ""
   update_notifications = "ryoku"
-  advanced = "1"

@@ -29,9 +29,6 @@
     "uiScale": 0.8
   },
   "integrations": [],
-  "matugen": {
-    "mode": "dark"
-  },
   "overviewBackdrop": {
     "blur": 40,
     "blurEnabled": true,

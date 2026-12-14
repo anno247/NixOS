@@ -12,7 +12,6 @@ Ryoku Settings (Super + ,) writes these here; change them in the GUI, not by
 hand:
 
     ~/.config/hypr/settings.lua
-    ~/.config/hypr/settings_window.lua
     ~/.config/hypr/rebinds.lua
 
 --- Simple tweaks do NOT go here -----------------------------------------

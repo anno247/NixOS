@@ -108,6 +108,9 @@ in
       unimatrix
       cbonsai
       lavat
+
+      # RYO MARKET (ryoport / ryovm / ryossh) — tracked as a transitive input of ryoku
+      inputs.ryoku.inputs.ryomarket.packages.${pkgs.stdenv.hostPlatform.system}.ryoport
     ];
 
     # STEAM WITH SLSSTEAM

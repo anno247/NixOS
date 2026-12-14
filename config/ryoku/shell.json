@@ -1,11 +1,7 @@
 {
-  "ask": {
-    "bubble": {
-      "enabled": false,
-      "screen": "",
-      "x": 0.94,
-      "y": 0.68
-    }
+  "audio": {
+    "boost": false,
+    "volumeStep": 5
   },
   "barStyle": "nomarchy",
   "bars": {
@@ -73,29 +69,19 @@
   },
   "chroma": {},
   "clipboard": {
-    "bottomPercent": 0,
-    "cardRadius": 9,
-    "heightPercent": 42,
-    "paneRadius": 12,
-    "panelRadius": 18,
-    "pruneWeekly": false,
-    "widthPercent": 65
+    "pruneWeekly": false
   },
   "controls": {
     "edgeGap": 12,
     "hidden": [],
-    "position": "top-left",
+    "position": "top-right",
     "sections": [
-      {
-        "id": "vitals",
-        "visible": true
-      },
       {
         "id": "connections",
         "visible": true
       },
       {
-        "id": "powerProfile",
+        "id": "levels",
         "visible": true
       },
       {
@@ -103,7 +89,11 @@
         "visible": false
       },
       {
-        "id": "levels",
+        "id": "powerProfile",
+        "visible": true
+      },
+      {
+        "id": "vitals",
         "visible": true
       },
       {
@@ -115,8 +105,9 @@
   "deckFrost": 0.45,
   "deckFrostEnabled": true,
   "designs": {
-    "notification": "ryoku",
-    "osd": "ryoku",
+    "notification": "nomarchy-notifications",
+    "osd": "nomarchy-osd",
+    "powerMenu": "nomarchy-system",
     "sidebar": "ryoku"
   },
   "displays": {},
@@ -130,7 +121,7 @@
     "labels": true,
     "magnify": false,
     "media": false,
-    "pinned": [],
+    "pinned": null,
     "python": {
       "autohideTimeout": 1000,
       "cascadeScale": false,
@@ -255,23 +246,24 @@
     "gridStep": 48,
     "guideGrid": true,
     "mass": 1,
-    "radius": 14,
     "scale": 1,
     "snap": true,
     "snapGrid": 24,
     "snapReach": 9,
     "spring": 3.2,
+    "voiceAlign": "left",
     "voiceAvatarSize": 52,
     "voiceAvatars": 8,
     "voiceBgOpacity": 0.72,
     "voiceControls": true,
     "voiceDim": true,
     "voiceDimOpacity": 0.5,
-    "voiceNames": true
+    "voiceNameChars": 12,
+    "voiceNames": true,
+    "voiceVertical": false
   },
   "general": {
     "clock_format_24_h": false,
-    "temperature_unit": "Metric",
     "weather_location_query": {
       "country": "",
       "lat": 0,
@@ -2803,11 +2795,66 @@
     "osd": true
   },
   "notifications": {
+    "critical_bypass_dnd": true,
     "notification_position": "Right",
     "popup_window_margins": 0,
     "show_images": false
   },
   "obi": {},
+  "oni": {
+    "harness": "",
+    "harnesses": [
+      {
+        "id": "omp",
+        "name": "omp",
+        "command": "omp",
+        "acp": true,
+        "modelArgs": "--model={model} --thinking={thinking}",
+        "runArgs": "--print --mode json --no-context-files --no-session",
+        "skillDir": ".omp/agent/skills",
+        "hookFile": ".omp/agent/extensions/ryoku-oni.ts",
+        "recommended": true
+      },
+      {
+        "id": "pi",
+        "name": "pi",
+        "command": "pi",
+        "modelArgs": "--model {model}",
+        "modelCommand": "pi --list-models",
+        "runArgs": "--print --mode json --no-context-files --no-session",
+        "skillDir": ".pi/agent/skills",
+        "hookFile": ".pi/agent/extensions/ryoku-oni.ts"
+      },
+      {
+        "id": "codex",
+        "name": "Codex",
+        "command": "codex",
+        "modelArgs": "-c model={model}",
+        "runArgs": "exec --skip-git-repo-check --json --ephemeral -",
+        "skillDir": ".agents/skills"
+      },
+      {
+        "id": "claude",
+        "name": "Claude Code",
+        "command": "claude",
+        "modelArgs": "--model {model}",
+        "runArgs": "--print --output-format json --no-session-persistence",
+        "skillDir": ".claude/skills"
+      },
+      {
+        "id": "hermes",
+        "name": "Hermes",
+        "command": "hermes",
+        "acp": true,
+        "runAcp": true,
+        "skillDir": ".hermes/skills",
+        "recommended": true
+      }
+    ],
+    "model": "",
+    "provider": "",
+    "thinking": ""
+  },
   "orpheus": {},
   "osdOpacity": 1,
   "osdRadius": 0,
@@ -2825,7 +2872,6 @@
     "desktopNotifications": true,
     "enabled": false,
     "microphone": {
-      "enabled": false,
       "micGain": 100,
       "monitor": false,
       "setDefault": false
@@ -2870,7 +2916,6 @@
   "python": {},
   "qsbar": {
     "aiTools": "claude,codex,opencode",
-    "audioBoost": false,
     "barAnim": 8,
     "barAutoHide": false,
     "barBorderEnabled": true,
@@ -3002,6 +3047,7 @@
     },
     "volume": 100
   },
+  "subshell": "nomarchy",
   "terminalFontFamily": "JetBrainsMono Nerd Font",
   "theme": {
     "attributes": {
@@ -3017,17 +3063,20 @@
       },
       "window_opacity": 1
     },
-    "matugen": {
-      "contrast": 0,
-      "mode": "Dark",
-      "preference": "Darkness",
-      "scheme_type": "TonalSpot"
+    "colours": "ryoku",
+    "contrast": "standard",
+    "design": "lithic",
+    "effects": {
+      "glass": true,
+      "shadows": false
     },
     "motion": {
       "reduce": false,
       "scale": 1
     },
-    "theme": "Default"
+    "subshellDesign": "system",
+    "theme": "Default",
+    "tint": "off"
   },
   "wallpaper": {
     "content_fit": "Cover",
@@ -3039,5 +3088,5 @@
     "video_transcode_width": 1920
   },
   "weatherLocation": "",
-  "weatherUnit": "auto"
+  "weatherUnit": "celsius"
 }

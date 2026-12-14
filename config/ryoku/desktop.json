@@ -83,6 +83,7 @@
       "clickfinger": true,
       "disableWhileTyping": false,
       "followMouse": 1,
+      "gestures": [],
       "kbLayout": "us",
       "kbOptions": "grp:alt_shift_toggle,caps:escape",
       "kbVariant": "",
@@ -103,6 +104,7 @@
       "tapAndDrag": false,
       "tapToClick": false,
       "touchScrollFactor": 1,
+      "touchSensitivity": null,
       "workspaceSwipe": false
     },
     "keybindDisabled": [],
@@ -246,6 +248,82 @@
           "height": 26,
           "textSize": 11
         },
+        "hyprdrive": {
+          "binds": {
+            "layout-cycle": true,
+            "overview-tab": false,
+            "scroll-desktops": false,
+            "show-desktop": false,
+            "swipe-overview": false,
+            "tap-super": false
+          },
+          "config": {
+            "hyprdrive:animation:canvas_pan_ms": 420,
+            "hyprdrive:animation:curve": "serpantinum",
+            "hyprdrive:animation:desktop_jump_through": true,
+            "hyprdrive:animation:desktop_row_bounce": true,
+            "hyprdrive:backdrop": "off",
+            "hyprdrive:binds:scroll_desktops_smooth": false,
+            "hyprdrive:drag:hold_to_swap": true,
+            "hyprdrive:drag:spring_edges": true,
+            "hyprdrive:general:fullscreen_desktop": "free",
+            "hyprdrive:general:open_tiled": false,
+            "hyprdrive:general:scratchpad_bar_exit": true,
+            "hyprdrive:gesture_detent": 0.35,
+            "hyprdrive:gestures:keep_swipe": true,
+            "hyprdrive:gestures:swipe_while_dragging": true,
+            "hyprdrive:hot_corner:corner": "top-left",
+            "hyprdrive:hot_corner:delay_ms": 150,
+            "hyprdrive:hot_corner:enabled": false,
+            "hyprdrive:hot_corner:ripple": true,
+            "hyprdrive:layout_motion_blur": 16,
+            "hyprdrive:mission_control": true,
+            "hyprdrive:mosaic:canvas_directions": "all",
+            "hyprdrive:mosaic:default": true,
+            "hyprdrive:mosaic:edge_push": true,
+            "hyprdrive:mosaic:edge_push_resistance": 400,
+            "hyprdrive:mosaic:enabled": true,
+            "hyprdrive:mosaic:infinite_canvas": true,
+            "hyprdrive:mosaic:quiet_new_windows": true,
+            "hyprdrive:mosaic:spawn_at_cursor": true,
+            "hyprdrive:mosaic:super_zoom": true,
+            "hyprdrive:mosaic:zoom_key": "SUPER + ALT",
+            "hyprdrive:mosaic:zoom_labels": "hover",
+            "hyprdrive:motion_blur:desktop_slide:fade": "early",
+            "hyprdrive:motion_blur:desktop_slide:strength": 0.5,
+            "hyprdrive:motion_blur:desktop_switch:fade": "constant",
+            "hyprdrive:motion_blur:desktop_switch:strength": 0.25,
+            "hyprdrive:motion_blur:drag:fade": "constant",
+            "hyprdrive:motion_blur:drag:strength": 1,
+            "hyprdrive:motion_blur:enabled": true,
+            "hyprdrive:motion_blur:flick:fade": "early",
+            "hyprdrive:motion_blur:flick:strength": 0.5,
+            "hyprdrive:motion_blur:layout:fade": "early",
+            "hyprdrive:motion_blur:layout:strength": 1,
+            "hyprdrive:motion_blur:overview:fade": "early",
+            "hyprdrive:motion_blur:overview:strength": 0.25,
+            "hyprdrive:motion_blur:samples": 16,
+            "hyprdrive:motion_blur:scratchpad:fade": "early",
+            "hyprdrive:motion_blur:scratchpad:strength": 0.5,
+            "hyprdrive:motion_blur:search_pane:fade": "early",
+            "hyprdrive:motion_blur:search_pane:strength": 0.5,
+            "hyprdrive:motion_blur:search_tiles:fade": "constant",
+            "hyprdrive:motion_blur:search_tiles:strength": 0.25,
+            "hyprdrive:motion_blur:swipe:fade": "constant",
+            "hyprdrive:motion_blur:swipe:strength": 0.5,
+            "hyprdrive:motion_blur:wheel_pan:fade": "constant",
+            "hyprdrive:motion_blur:wheel_pan:strength": 0.25,
+            "hyprdrive:overview_tile_order": "position",
+            "hyprdrive:scale": 0.82,
+            "hyprdrive:search:browse_on_click": false,
+            "hyprdrive:search:dictionary": false,
+            "hyprdrive:search:translate": false,
+            "hyprdrive:smooth_frames": true,
+            "hyprdrive:strip": true,
+            "hyprdrive:strip_cleanup_button": true
+          },
+          "enabled": false
+        },
         "hyprfocus": {
           "bounce": 0.95,
           "enabled": false,
@@ -292,11 +370,6 @@
       },
       "render": {
         "autoHdr": false
-      },
-      "settingsWindow": {
-        "height": 0.5,
-        "mode": "full",
-        "width": 0.5
       }
     },
     "niri": {
@@ -403,7 +476,7 @@
       "insertHint": true,
       "keysounds": {
         "enabled": true,
-        "profile": "cherry-mx-brown",
+        "profile": "creamy",
         "release": true,
         "volume": 0.6
       },
@@ -416,11 +489,6 @@
       "presetWindowHeights": "0.33333, 0.5, 0.66667",
       "recentWindows": false,
       "screenshotPath": "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png",
-      "settingsWindow": {
-        "height": 0.5,
-        "mode": "full",
-        "width": 0.5
-      },
       "struts": {
         "bottom": 0,
         "left": 0,

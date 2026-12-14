@@ -15,6 +15,11 @@
       ./modules/services.nix
       ./modules/nixcord.nix
     ];
+  
+    # Read token from local uncommitted file
+  nix.settings.access-tokens = ''
+      github.com=github_pat_1CETMHRQ0xXV8MocQlqCX_kIvM13735rXqII9BBpHZ6jCrLZHJr9NMaC3GHCPAf5LY6DD2CGKAS6QMZjb
+    '';
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;

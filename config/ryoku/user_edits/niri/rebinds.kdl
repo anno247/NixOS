@@ -1,7 +1,7 @@
 binds {
     Ctrl+Alt+Delete { spawn-sh "ryomanager"; }
     Super+M { spawn-sh "~/.local/share/ryoku-apps/Astra-0.8.0-beta-Linux.AppImage"; }
-    Super+Q repeat=false { spawn-sh "jq -e '(.barStyle // \"qsbar\") == \"iris\" and .inir.closeConfirm.enabled == true' \"${XDG_CONFIG_HOME:-$HOME/.config}/ryoku/shell.json\" >/dev/null 2>&1 && qs -c shell ipc call closeConfirm trigger || niri msg action close-window"; }
+    Super+Q repeat=false { spawn-sh "jq -e '.activeOwns | index(\"windowClose\")' \"${XDG_STATE_HOME:-$HOME/.local/state}/ryoku/store/shells.json\" >/dev/null 2>&1 && ryoku-shell ipc call closeConfirm trigger || niri msg action close-window"; }
     Super+F { fullscreen-window; }
     Super+A { toggle-window-floating; }
     Super+R { switch-preset-column-width; }
@@ -97,7 +97,7 @@ binds {
     Super+Shift+Page_Down { move-column-to-workspace-down; }
     Super+Ctrl+Page_Up { move-workspace-up; }
     Super+Ctrl+Page_Down { move-workspace-down; }
-    Super+Tab { toggle-overview; }
+    Super+Tab { spawn "ryoku-shell" "overview"; }
     Super+Alt+Left { focus-monitor-left; }
     Super+Alt+Right { focus-monitor-right; }
     Super+Alt+Up { focus-monitor-up; }
@@ -119,22 +119,27 @@ binds {
     Super+Alt+E { spawn "kitty" "-e" "yazi"; }
     Super+J { spawn "ryotunes"; }
     Super+Space { spawn "ryoku-shell" "launcher"; }
+    Alt+Space { spawn "ryoku-shell" "ask"; }
     Super+K { spawn "ryoku-shell" "cheatsheet"; }
     Super+Shift+G allow-inhibiting=false { spawn "ryoku-shell" "gamebar"; }
     Super+L { spawn "ryoku-shell" "lock"; }
     Super+Escape allow-inhibiting=false { spawn "ryoku-shell" "quicksettings"; }
     Super+W { spawn "ryogami" "wallpaper" "ui"; }
     Super+Shift+W { spawn "ryogami" "wallpaper" "random"; }
-    Super+Shift+V { spawn-sh "ryoku-summon ryovm env QML_IMPORT_PATH=\"$HOME/.local/lib/qt6/qml\" QML2_IMPORT_PATH=\"$HOME/.local/lib/qt6/qml\" flock -n -o /tmp/ryovm.lock qs -c ryovm"; }
+    Super+Shift+V { spawn "ryoku-summon" "--app-id" "dev.ryoku.ryoport" "ryoport"; }
     Super+V { spawn "ryoku-shell" "clipboard"; }
+    Super+Shift+O repeat=false { spawn "ryoku-shell" "ipc" "call" "oni" "open"; }
+    Alt+MouseRight repeat=false { spawn "ryoku-shell" "ipc" "call" "oni" "point"; }
+    Alt+Alt_R repeat=false { spawn "ryoku-shell" "ipc" "call" "oni" "tap"; }
     Super+Shift+M { spawn "ryoku-shell" "visualizer-overlay"; }
     Super+Alt+M { spawn "ryoku-shell" "visualizer-place"; }
     Super+grave repeat=false { spawn "ryoku-shell" "voice"; }
-    Super+comma { spawn "ryoku-shell" "settings"; }
+    Super+comma { spawn "ryoku-shell" "hub" "open"; }
+    Super+period { spawn "ryoku-shell" "subshell-settings"; }
     Super+Shift+D { spawn "ryoku-shell" "hub" "open" "widgets"; }
-    Super+Shift+S { spawn-sh "if command -v ryoku-qs >/dev/null 2>&1; then flock -n -o /tmp/ryoshot.lock ryoku-qs -c ryoshot; else env QML_IMPORT_PATH=\"$HOME/.local/lib/qt6/qml\" QML2_IMPORT_PATH=\"$HOME/.local/lib/qt6/qml\" flock -n -o /tmp/ryoshot.lock qs -c ryoshot; fi"; }
-    Print { spawn-sh "if command -v ryoku-qs >/dev/null 2>&1; then flock -n -o /tmp/ryoshot.lock ryoku-qs -c ryoshot; else env QML_IMPORT_PATH=\"$HOME/.local/lib/qt6/qml\" QML2_IMPORT_PATH=\"$HOME/.local/lib/qt6/qml\" flock -n -o /tmp/ryoshot.lock qs -c ryoshot; fi"; }
-    Shift+Print { spawn-sh "if command -v ryoku-qs >/dev/null 2>&1; then flock -n -o /tmp/ryoshot.lock env RYOSHOT_MODE=monitor ryoku-qs -c ryoshot; else env QML_IMPORT_PATH=\"$HOME/.local/lib/qt6/qml\" QML2_IMPORT_PATH=\"$HOME/.local/lib/qt6/qml\" flock -n -o /tmp/ryoshot.lock env RYOSHOT_MODE=monitor qs -c ryoshot; fi"; }
+    Super+Shift+S { spawn-sh "env QML_IMPORT_PATH=\"$HOME/.local/lib/qt6/qml\" QML2_IMPORT_PATH=\"$HOME/.local/lib/qt6/qml\" ryoku-cmd-ryoshot"; }
+    Print { spawn-sh "env QML_IMPORT_PATH=\"$HOME/.local/lib/qt6/qml\" QML2_IMPORT_PATH=\"$HOME/.local/lib/qt6/qml\" ryoku-cmd-ryoshot"; }
+    Shift+Print { spawn-sh "env QML_IMPORT_PATH=\"$HOME/.local/lib/qt6/qml\" QML2_IMPORT_PATH=\"$HOME/.local/lib/qt6/qml\" RYOSHOT_MODE=monitor ryoku-cmd-ryoshot"; }
     Super+Shift+C { spawn "hyprpicker" "-a"; }
     Super+Shift+A { spawn "ryoku-restart-audio"; }
     Super+Shift+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
@@ -146,11 +151,11 @@ binds {
     XF86AudioPause allow-when-locked=true repeat=false { spawn "ryoku-media" "pause"; }
     XF86AudioNext allow-when-locked=true { spawn "playerctl" "next"; }
     XF86AudioPrev allow-when-locked=true { spawn "playerctl" "previous"; }
-    XF86MonBrightnessUp allow-when-locked=true { spawn "ryoku-cmd-brightness" "+5"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn "ryoku-cmd-brightness" "-5"; }
-    XF86TouchpadToggle allow-when-locked=true repeat=false { spawn "ryoku-wm-niri" "act" "input.touchpad" "toggle"; }
-    XF86TouchpadOn allow-when-locked=true repeat=false { spawn "ryoku-wm-niri" "act" "input.touchpad" "on"; }
-    XF86TouchpadOff allow-when-locked=true repeat=false { spawn "ryoku-wm-niri" "act" "input.touchpad" "off"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn "ryoku-cmd-brightness" "up"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "ryoku-cmd-brightness" "down"; }
+    XF86TouchpadToggle allow-when-locked=true { spawn "ryoku-wm-niri" "act" "input.touchpad" "toggle"; }
+    XF86TouchpadOn allow-when-locked=true { spawn "ryoku-wm-niri" "act" "input.touchpad" "on"; }
+    XF86TouchpadOff allow-when-locked=true { spawn "ryoku-wm-niri" "act" "input.touchpad" "off"; }
     Super+KP_End { focus-workspace 1; }
     Super+KP_Down { focus-workspace 2; }
     Super+KP_Next { focus-workspace 3; }
