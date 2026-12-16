@@ -1,4 +1,4 @@
-{ config, lib, pkgs, inputs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   services.flatpak.enable = true;
@@ -61,20 +61,6 @@
       openssl
       glib
     ];
-  };
-
-  systemd.user.services.voxtype = {
-    description = "Voxtype push-to-talk voice-to-text daemon";
-    wantedBy = [ "graphical-session.target" ];
-    serviceConfig = {
-      # Use the patched build (pkgs.sqlite added) exposed by pkgs.nix as config.voxtype.
-      ExecStart = "${config.voxtype}/bin/voxtype daemon";
-      Restart = "no";
-      RuntimeDirectory = "voxtype";
-    };
-    # Add wtype, dotool, wl-clipboard so the output drivers can be found
-    environment.PATH = lib.mkForce
-      "${pkgs.wtype}/bin:${pkgs.dotool}/bin:${pkgs.wl-clipboard}/bin:${pkgs.ydotool}/bin:${pkgs.xclip}/bin:/run/current-system/sw/bin";
   };
 
   systemd.services.fix-ryoku-permissions = {

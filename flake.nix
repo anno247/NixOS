@@ -4,14 +4,12 @@
       url = "github:ryoku-dev/Ryoku-on-NixOS/unstable-dev";
     };
 
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-
-    # voxtype's flake is missing `sqlite` in its build inputs; the fix lives in
-    # modules/pkgs.nix (overrideAttrs adds pkgs.sqlite).
-    voxtype = {
-      url = "github:peteonrails/voxtype";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # TEMPORARY: nixos-unstable is broken right now (quickshell patch
+    # regression at Dec revisions, waifu2x/patchelf crash at the Oct pin),
+    # so the root tracks the stable 26.11 channel instead.
+    # To resume auto-tracking unstable, replace this with:
+    #   nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -34,8 +32,8 @@
     };
   };
 
-  # Include voxtype in your outputs arguments
-  outputs = { ryoku, zen-browser, sls-steam, nixpkgs, home-manager, voxtype, nixcord, ... }@inputs: {
+  # Include outputs arguments
+  outputs = { ryoku, zen-browser, sls-steam, nixpkgs, home-manager, nixcord, ... }@inputs: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 
