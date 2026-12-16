@@ -4,12 +4,11 @@
       url = "github:ryoku-dev/Ryoku-on-NixOS/unstable-dev";
     };
 
-    # TEMPORARY: nixos-unstable is broken right now (quickshell patch
-    # regression at Dec revisions, waifu2x/patchelf crash at the Oct pin),
-    # so the root tracks the stable 26.11 channel instead.
-    # To resume auto-tracking unstable, replace this with:
+    # Root nixpkgs follows ryoku's nixpkgs so the whole tree shares one
+    # revision (ryoku is the source of truth). To instead track a channel
+    # directly, replace this with:
     #   nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
+    nixpkgs.follows = "ryoku/nixpkgs";
 
     home-manager = {
       url = "github:nix-community/home-manager";
