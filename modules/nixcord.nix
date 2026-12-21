@@ -7,9 +7,15 @@
     enable = true;
     user = "anno";
     discord = {
-      equicord.enable = true;
-      krisp.enable = true;
-      openASAR.enable = false;
+      electron = {
+        enable = true;
+        # Equicord loads as a client mod into the Electron client
+        # (old nixcord had a dedicated `discord.equicord` option; that was
+        # restructured into `discord.electron.clientMod`).
+        clientMod = "equicord";
+        krisp.enable = true;
+        openASAR.enable = false;
+      };
     };
   };
 

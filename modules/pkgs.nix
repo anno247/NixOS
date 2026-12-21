@@ -64,8 +64,11 @@
       cbonsai
       lavat
 
-      # RYO MARKET (ryoport / ryovm / ryossh) — tracked as a transitive input of ryoku
-      inputs.ryoku.inputs.ryomarket.packages.${pkgs.stdenv.hostPlatform.system}.ryoport
+      # RYO MARKET (ryoport / ryovm / ryossh) — sourced from its own flake
+      # input (a self-contained Go module). Not pulled via Ryoku-dev/ryomarket
+      # because that package's apps subtree imports a helpers file that no
+      # Ryoku-dev/ryoku rev currently provides, so it cannot build.
+      inputs.ryoport.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
 
     # STEAM WITH SLSSTEAM

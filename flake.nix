@@ -1,7 +1,8 @@
 {
   inputs = {
     ryoku = {
-      url = "github:ryoku-dev/Ryoku-on-NixOS/unstable-dev";
+      # Track `main`, the coherent, maintainer-tested line.
+      url = "github:ryoku-dev/Ryoku-on-NixOS/main";
     };
 
     # Root nixpkgs follows ryoku's nixpkgs so the whole tree shares one
@@ -27,12 +28,25 @@
     };
 
     nixcord = {
-      url = "github:4evy/nixcord/3cc16a5520810b84b3ebb21416402d3a0620ad34";
+      url = "github:4evy/nixcord";
+    };
+
+    # Ryoport is sourced from its own flake (a self-contained Go module)
+    # instead of through Ryoku-dev/ryomarket's packaged apps subtree. That
+    # subtree's bundled nix/ryoku-apps.nix still imports the old
+    # nix/packages/ryoku-ryovm-helpers.nix path, which no rev of
+    # Ryoku-dev/ryoku now provides (the file was renamed to ryoku-helpers.nix
+    # in the same commit that shipped ryoport) — so the ryoport-via-ryomarket
+    # build is broken upstream. Pulling the ryoport package directly sidesteps
+    # it.
+    ryoport = {
+      url = "github:Ryoku-dev/ryoport";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
   # Include outputs arguments
-  outputs = { ryoku, zen-browser, sls-steam, nixpkgs, home-manager, nixcord, ... }@inputs: {
+  outputs = { ryoku, zen-browser, sls-steam, nixpkgs, home-manager, nixcord, ryoport, ... }@inputs: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 
