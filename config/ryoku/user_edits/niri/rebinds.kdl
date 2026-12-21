@@ -128,12 +128,10 @@ binds {
     Super+Shift+W { spawn "ryogami" "wallpaper" "random"; }
     Super+Shift+V { spawn "ryoku-summon" "--app-id" "dev.ryoku.ryoport" "ryoport"; }
     Super+V { spawn "ryoku-shell" "clipboard"; }
-    Super+Shift+O repeat=false { spawn "ryoku-shell" "ipc" "call" "oni" "open"; }
-    Alt+MouseRight repeat=false { spawn "ryoku-shell" "ipc" "call" "oni" "point"; }
-    Alt+Alt_R repeat=false { spawn "ryoku-shell" "ipc" "call" "oni" "tap"; }
     Super+Shift+M { spawn "ryoku-shell" "visualizer-overlay"; }
     Super+Alt+M { spawn "ryoku-shell" "visualizer-place"; }
     Super+grave repeat=false { spawn "ryoku-shell" "voice"; }
+    Super+Ctrl+Escape allow-inhibiting=false repeat=false { spawn "ryoku" "agent" "stop"; }
     Super+comma { spawn "ryoku-shell" "hub" "open"; }
     Super+period { spawn "ryoku-shell" "subshell-settings"; }
     Super+Shift+D { spawn "ryoku-shell" "hub" "open" "widgets"; }

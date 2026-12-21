@@ -43,8 +43,8 @@ layout {
     focus-ring {
         on
         width 1
-        active-color "#c6cad9"
-        inactive-color "#131314"
+        active-color "#ce5e32"
+        inactive-color "#46433f"
         urgent-color "#9b0000"
     }
     tab-indicator {
@@ -54,7 +54,7 @@ layout {
 }
 
 cursor {
-    xcursor-theme "Bibata-Material-Ryoku"
+    xcursor-theme "Bibata-Material-Ryoku-ryoku-alt"
     xcursor-size 20
 }
 
@@ -134,6 +134,11 @@ window-rule {
 
 window-rule {
     match app-id="^dev\\.ryoku\\.ryoport$"
+    open-maximized true
+}
+
+window-rule {
+    match app-id="^dev\\.ryoku\\.ryostore$"
     open-maximized true
 }
 

@@ -41,7 +41,6 @@ hl.bind("CTRL + ALT + Delete", hl.dsp.exec_cmd("ryomanager"))
 hl.bind("SUPER + M", hl.dsp.exec_cmd("~/.local/share/ryoku-apps/Astra-0.8.0-beta-Linux.AppImage"))
 
 hl.on("hyprland.start", function()
-  hl.exec_cmd("hyprctl setcursor Bibata-Material-Ryoku 20")
   hl.exec_cmd("easyeffects --hide-window --service-mode")
   hl.exec_cmd("gsr-ui")
 end)

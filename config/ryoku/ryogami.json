@@ -39,9 +39,11 @@
     "imageOptimizeResolution": "4k"
   },
   "theme": {
-    "policy": "wallpaper"
+    "policy": "ryoku",
+    "policyMigrated": true
   },
   "transition": {
+    "family": "fade",
     "shader": "fadecolor"
   },
   "wallhaven": {
