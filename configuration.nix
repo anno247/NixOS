@@ -23,6 +23,16 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
+  # Swap space for source builds: nix runs 12 parallel compiler jobs by
+  # default, and heavy closures (e.g. the CUDA-enabled Blender chain with
+  # openusd) can exceed 30 GiB of RAM.
+  swapDevices = [
+    {
+      device = "/swapfile";
+      size = 16 * 1024; # MiB = 16 GiB
+    }
+  ];
+
   networking.hostName = "nixos"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 

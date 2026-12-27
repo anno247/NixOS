@@ -1,12 +1,16 @@
 binds {
     Ctrl+Alt+Delete { spawn-sh "ryomanager"; }
     Super+M { spawn-sh "~/.local/share/ryoku-apps/Astra-0.8.0-beta-Linux.AppImage"; }
+    Super+Alt+Space { spawn-sh "/run/current-system/sw/bin/oni-helper toggle"; }
+    Super+Shift+O { spawn-sh "/run/current-system/sw/bin/oni-helper open"; }
     Super+Q repeat=false { spawn-sh "jq -e '.activeOwns | index(\"windowClose\")' \"${XDG_STATE_HOME:-$HOME/.local/state}/ryoku/store/shells.json\" >/dev/null 2>&1 && ryoku-shell ipc call closeConfirm trigger || niri msg action close-window"; }
     Super+F { fullscreen-window; }
     Super+A { toggle-window-floating; }
     Super+R { switch-preset-column-width; }
     Super+Shift+R { switch-preset-window-height; }
     Super+T { toggle-column-tabbed-display; }
+    Super+Shift+bracketleft { focus-window-up; }
+    Super+Shift+bracketright { focus-window-down; }
     Super+D { maximize-column; }
     Super+C { center-column; }
     Alt+Tab { focus-window-previous; }
@@ -147,8 +151,8 @@ binds {
     XF86AudioMicMute allow-when-locked=true repeat=false { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
     XF86AudioPlay allow-when-locked=true repeat=false { spawn "ryoku-media" "play-pause"; }
     XF86AudioPause allow-when-locked=true repeat=false { spawn "ryoku-media" "pause"; }
-    XF86AudioNext allow-when-locked=true { spawn "playerctl" "next"; }
-    XF86AudioPrev allow-when-locked=true { spawn "playerctl" "previous"; }
+    XF86AudioNext allow-when-locked=true { spawn "ryoku-media" "next"; }
+    XF86AudioPrev allow-when-locked=true { spawn "ryoku-media" "previous"; }
     XF86MonBrightnessUp allow-when-locked=true { spawn "ryoku-cmd-brightness" "up"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn "ryoku-cmd-brightness" "down"; }
     XF86TouchpadToggle allow-when-locked=true { spawn "ryoku-wm-niri" "act" "input.touchpad" "toggle"; }

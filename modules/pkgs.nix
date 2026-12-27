@@ -10,6 +10,7 @@
       vscode
       tableplus
       exercism
+      (pkgs.blender.override { cudaSupport = true; })
 
       # CLI
       curl
@@ -22,6 +23,7 @@
 
       # TUI
       claude-code
+      opencode
 
       # GIT
       git

@@ -115,7 +115,6 @@
       enable = true;
       profiles = false;
     };
-    platformSpoofer.enable = true;
     previewMessage.enable = true;
     questify = {
       acknowledgedNotices = {

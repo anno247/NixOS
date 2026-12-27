@@ -2805,50 +2805,50 @@
     "harness": "",
     "harnesses": [
       {
-        "id": "omp",
-        "name": "omp",
-        "command": "omp",
         "acp": true,
-        "modelArgs": "--model={model} --thinking={thinking}",
-        "runArgs": "--print --mode json --no-context-files --no-session",
-        "skillDir": ".omp/agent/skills",
+        "command": "omp",
         "hookFile": ".omp/agent/extensions/ryoku-oni.ts",
-        "recommended": true
+        "id": "omp",
+        "modelArgs": "--model={model} --thinking={thinking}",
+        "name": "omp",
+        "recommended": true,
+        "runArgs": "--print --mode json --no-context-files --no-session",
+        "skillDir": ".omp/agent/skills"
       },
       {
-        "id": "pi",
-        "name": "pi",
         "command": "pi",
+        "hookFile": ".pi/agent/extensions/ryoku-oni.ts",
+        "id": "pi",
         "modelArgs": "--model {model}",
         "modelCommand": "pi --list-models",
+        "name": "pi",
         "runArgs": "--print --mode json --no-context-files --no-session",
-        "skillDir": ".pi/agent/skills",
-        "hookFile": ".pi/agent/extensions/ryoku-oni.ts"
+        "skillDir": ".pi/agent/skills"
       },
       {
-        "id": "codex",
-        "name": "Codex",
         "command": "codex",
+        "id": "codex",
         "modelArgs": "-c model={model}",
+        "name": "Codex",
         "runArgs": "exec --skip-git-repo-check --json --ephemeral -",
         "skillDir": ".agents/skills"
       },
       {
-        "id": "claude",
-        "name": "Claude Code",
         "command": "claude",
+        "id": "claude",
         "modelArgs": "--model {model}",
+        "name": "Claude Code",
         "runArgs": "--print --output-format json --no-session-persistence",
         "skillDir": ".claude/skills"
       },
       {
+        "acp": true,
+        "command": "hermes",
         "id": "hermes",
         "name": "Hermes",
-        "command": "hermes",
-        "acp": true,
+        "recommended": true,
         "runAcp": true,
-        "skillDir": ".hermes/skills",
-        "recommended": true
+        "skillDir": ".hermes/skills"
       }
     ],
     "model": "",
@@ -3040,6 +3040,14 @@
         "enabled": true,
         "file": ""
       },
+      "voice-start": {
+        "enabled": true,
+        "file": ""
+      },
+      "voice-stop": {
+        "enabled": true,
+        "file": ""
+      },
       "volume-change": {
         "enabled": true,
         "file": ""
@@ -3063,9 +3071,9 @@
       },
       "window_opacity": 1
     },
-    "colours": "ryoku",
+    "colours": "wallpaper",
     "contrast": "standard",
-    "design": "lithic",
+    "design": "adwaita",
     "effects": {
       "glass": true,
       "shadows": false

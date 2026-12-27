@@ -39,6 +39,8 @@ hl.window_rule({ name = "ryoku-user-9", match = { class = "astra" }, workspace =
 hl.window_rule({ name = "ryoku-user-10", match = { class = "astra" }, maximize = true })
 hl.bind("CTRL + ALT + Delete", hl.dsp.exec_cmd("ryomanager"))
 hl.bind("SUPER + M", hl.dsp.exec_cmd("~/.local/share/ryoku-apps/Astra-0.8.0-beta-Linux.AppImage"))
+hl.bind("SUPER + ALT + Space", hl.dsp.exec_cmd("/run/current-system/sw/bin/oni-helper toggle"))
+hl.bind("SUPER + SHIFT + O", hl.dsp.exec_cmd("/run/current-system/sw/bin/oni-helper open"))
 
 hl.on("hyprland.start", function()
   hl.exec_cmd("easyeffects --hide-window --service-mode")

@@ -121,6 +121,18 @@
         "keys": "SUPER + M",
         "release": false,
         "value": "~/.local/share/ryoku-apps/Astra-0.8.0-beta-Linux.AppImage"
+      },
+      {
+        "action": "exec",
+        "keys": "SUPER + ALT + Space",
+        "release": false,
+        "value": "/run/current-system/sw/bin/oni-helper toggle"
+      },
+      {
+        "action": "exec",
+        "keys": "SUPER + SHIFT + O",
+        "release": false,
+        "value": "/run/current-system/sw/bin/oni-helper open"
       }
     ],
     "windowRules": [

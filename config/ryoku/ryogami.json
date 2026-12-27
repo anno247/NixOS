@@ -19,7 +19,7 @@
   "filterBar": {
     "defaultFolder": "",
     "last": {
-      "type": "video"
+      "type": ""
     },
     "sticky": true
   },
@@ -39,7 +39,7 @@
     "imageOptimizeResolution": "4k"
   },
   "theme": {
-    "policy": "ryoku",
+    "policy": "wallpaper",
     "policyMigrated": true
   },
   "transition": {

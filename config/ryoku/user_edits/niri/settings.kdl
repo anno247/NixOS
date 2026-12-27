@@ -43,8 +43,8 @@ layout {
     focus-ring {
         on
         width 1
-        active-color "#ce5e32"
-        inactive-color "#46433f"
+        active-color "#c4c8d7"
+        inactive-color "#0c0c0c"
         urgent-color "#9b0000"
     }
     tab-indicator {
